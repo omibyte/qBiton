@@ -24,7 +24,7 @@ Add-Type -AssemblyName System.Drawing
 $logDir  = "$env:LOCALAPPDATA\Proton\Proton VPN\Logs"
 $qbitExe = "C:\Program Files\qBittorrent\qbittorrent.exe"
 $iniPath = "$env:APPDATA\qBittorrent\qBittorrent.ini"
-$autoUpdateOnStartup = 0    # 1 = Check GitHub for new releases on startup, 0 = Disabled
+$autoUpdateOnStartup = 1    # 1 = Check GitHub for new releases on startup, 0 = Disabled
 # ============================================
 $githubRepo    = "omibyte/qBiton"
 $scriptVersion = "1.0"
@@ -255,7 +255,7 @@ function Test-GitHubUpdate {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $headers = @{ "User-Agent" = "qBiton-Updater" }
-        $apiUrl = "https://github.com" + $githubRepo + "/releases/latest"
+        $apiUrl = "https://api.github.com/repos/" + $githubRepo + "/releases/latest"
         $release = Invoke-RestMethod -Uri $apiUrl -Headers $headers -TimeoutSec 5 -ErrorAction Stop
         
         $latestTag = $release.tag_name -replace '^v', ''
