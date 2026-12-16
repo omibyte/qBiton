@@ -19,7 +19,7 @@ When changing the forwarded port in qBittorrent—either manually or automatical
 
 ## Quick Start
 
-1. Create a `qBiton` folder and place both `qBiton.ps1` and `qBiton+qBittorrent launcher.bat` inside it.
+1. Download the latest release. In the `qBiton` folder you find `qBiton.ps1` and `qBiton+qBittorrent launcher.bat`.
    - *Note:* The `%~dp0` variable inside the `.bat` file automatically resolves to the folder where the `.bat` file itself resides, so you do not need to edit that path—just keep both files in the same folder.
 2. For a seamless experience, create shortcuts to both files:
    - **The `.bat` shortcut:** Right-click `qBiton+qBittorrent launcher.bat` -> **Create shortcut**. Open the shortcut's **Properties** and set **Run** to **Minimized** so you will not see a black console window on launch.
