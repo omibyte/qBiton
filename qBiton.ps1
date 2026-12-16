@@ -234,14 +234,8 @@ $checkPort = {
                 $script:lastPort = $currentPort
             }
 
-        } elseif (-not $script:logWarned -and ((Get-Date) - $script:startTime).TotalSeconds -gt 60) {
-            $script:logWarned = $true
-            [System.Windows.Forms.MessageBox]::Show(
-                "No 'Port pair' entry found in ProtonVPN logs after 60 seconds.`n`nVerify that Port Forwarding is enabled and you are connected to a P2P server.",
-                "Missing Port Number",
-                "OK",
-                "Warning"
-            ) | Out-Null
+        } elseif (((Get-Date) - $script:startTime).TotalSeconds -gt 60 -and $script:lastPort -eq "") {
+            $statusItem.Text = "Port: Waiting"
         }
     }
 }
@@ -255,7 +249,7 @@ function Test-GitHubUpdate {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $headers = @{ "User-Agent" = "qBiton-Updater" }
-        $apiUrl = "https://api.github.com/repos/" + $githubRepo + "/releases/latest"
+        $apiUrl = "https://api.github.com/repos/" + $githubRepo + "/releases/latest"  
         $release = Invoke-RestMethod -Uri $apiUrl -Headers $headers -TimeoutSec 5 -ErrorAction Stop
         
         $latestTag = $release.tag_name -replace '^v', ''
